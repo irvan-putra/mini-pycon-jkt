@@ -1,0 +1,83 @@
+skip: Skip to content
+menu: Menu
+language: Language
+conduct: Code of Conduct
+register: Registration
+planning: In planning
+hero_button: View program
+info: Event details
+alt: A smiling green and gold reticulated python (sanca batik) wearing glasses at a laptop, with Monas and the Jakarta skyline behind it.
+program: Conference program
+draft_agenda: Proposed schedule
+zone: All times in
+filters: Filter sessions
+categories: {all: All sessions, talk: Talks, community: Community, saved: Saved}
+labels: {talk: Talk, community: Community, break: Break}
+save: Save session
+remove: Remove saved session
+empty: Use the bookmark beside a session to save it on this device.
+local: Your saved sessions are stored only in this browser.
+temporary: Your browser can only remember these choices until you close this page.
+all: Show all sessions
+speakers: Speakers
+tool_heading: Your talk proposal
+title: Talk title
+download: Download draft
+venue: Plan your visit
+venue_text: We’ll add directions, step-free access information, and nearby public transport options once the venue is confirmed.
+dates: Date
+location: Venue
+pending: To be announced
+map: See map
+organizer: Organized by
+sponsors: Sponsors
+support: Support the event
+support_text: We welcome help with space, meals, and accessibility. Confirmed sponsors will be listed here.
+contact: Contact the organizers
+faq_title: Frequently asked questions
+close: Close
+closed: Registration isn’t open yet
+register_info: The date, venue, and ticket details are still being arranged. The registration link will appear here once they’re confirmed.
+reg_open: Register for the conference
+reg_link: Continue to registration
+back: Back to program
+draft_footer: Proposed event · Working title
+conduct_draft: Draft policy
+report: Reporting contact
+report_open: Send a private report to
+report_pending: The organizing team is arranging a dedicated reporting address. It will be published here before registration opens.
+report_team: Event response team
+description: "Call for speakers for Mini PyCon Jakarta. Find talk formats and prepare your Python proposal."
+links: {program: Program, speakers: Speaker guide, venue: Venue, faq: FAQ}
+propose: Draft a talk
+speaker_heading: Call for speakers
+speaker_text: "Tell us what you tried, what happened, and what another Python developer could do with it."
+speaker_guide: What to include
+formats_heading: Choose a format
+languages: English or Bahasa Indonesia
+formats:
+  - [Lightning Talk, "7 minutes", "Share one Python tip people can try right away. Show a handy shortcut or a surprising line of code."]
+  - [Short Talk, "15 minutes", "Walk through a small Python example. Show the problem, how you solved it, and what you learned."]
+  - [Regular Talk, "30 minutes", "Walk us through a Python project in depth. Explain your decisions, the trade-offs, and what changed as a result."]
+proposal_heading: Prepare your proposal
+guidance:
+  - "Give your session a specific title and choose a format."
+  - "Describe the audience, prerequisites, and what people will learn."
+  - "Include a short outline and a few lines about yourself."
+cfp_pending: The proposal submission page is coming soon. You can prepare a draft now and submit it when the link is available.
+cfp: Submit a proposal
+deadline: Submission deadline
+draft_talk: Draft a talk
+tool_description: "Download a text file to save your proposal locally. Your draft stays on this device until you submit it separately."
+format: Format
+abstract: Abstract and learning outcomes
+audience: Audience and prerequisites
+outline: Session outline
+bio: Short speaker bio
+city: City
+faq:
+  - ["Can I speak if it’s my first time?", "Yes. A clear example from your own experience is a great place to start. Show a problem you faced, how you solved it, and what you would do differently today."]
+  - ["What topics are welcome?", "We welcome talks about Python in practice, including web development, data, automation, testing, infrastructure, and the Python community. Make the Python connection clear in your abstract."]
+  - ["Which language should I use?", "You can propose a session in Bahasa Indonesia or English. Write the abstract in the language you plan to present in."]
+  - ["How do I submit my talk?", "Send your proposal through the event’s submission page when the call for speakers opens. The draft tool creates a local text file. Downloading it does not submit your proposal."]
+  - ["How can I report a concern?", "See the Code of Conduct for reporting options and how organizers will respond. At the event you can ask for a private conversation at the welcome desk."]

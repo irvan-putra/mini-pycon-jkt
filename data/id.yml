@@ -1,0 +1,83 @@
+skip: Langsung ke konten
+menu: Menu
+language: Bahasa
+conduct: Kode Etik
+register: Pendaftaran
+planning: Dalam persiapan
+hero_button: Lihat program
+info: Info acara
+alt: Sanca batik hijau keemasan berkacamata tersenyum di depan laptop, dengan latar Monas dan gedung-gedung Jakarta.
+program: Program konferensi
+draft_agenda: Rancangan jadwal
+zone: Semua waktu dalam
+filters: Pilih jenis sesi
+categories: {all: Semua sesi, talk: Paparan, community: Komunitas, saved: Tersimpan}
+labels: {talk: Paparan, community: Komunitas, break: Rehat}
+save: Simpan sesi
+remove: Hapus dari daftar
+empty: Pilih ikon penanda di samping sesi untuk menyimpannya di perangkat ini.
+local: Sesi pilihanmu hanya tersimpan di peramban ini.
+temporary: Peramban ini hanya dapat menyimpan pilihanmu sampai halaman ditutup.
+all: Tampilkan semua sesi
+speakers: Pembicara
+tool_heading: Draf usulan materi
+title: Judul materi
+download: Unduh draf
+venue: Rencanakan kunjunganmu
+venue_text: Setelah lokasi dikonfirmasi, kami akan menambahkan petunjuk arah, informasi akses tanpa tangga, dan pilihan transportasi umum terdekat.
+dates: Tanggal
+location: Lokasi
+pending: Segera diumumkan
+map: Lihat peta
+organizer: Penyelenggara
+sponsors: Sponsor
+support: Dukung acara
+support_text: Kami menyambut dukungan untuk tempat acara, konsumsi, dan aksesibilitas. Nama sponsor akan ditampilkan setelah dikonfirmasi.
+contact: Hubungi panitia
+faq_title: Pertanyaan umum
+close: Tutup
+closed: Pendaftaran belum dibuka
+register_info: Tanggal, tempat, dan informasi tiket masih dalam persiapan. Tautan pendaftaran akan tampil di sini setelah semuanya dikonfirmasi.
+reg_open: Daftar konferensi
+reg_link: Lanjut ke pendaftaran
+back: Kembali ke program
+draft_footer: Rencana acara · Nama sementara
+conduct_draft: Draf kode etik
+report: Kontak pelaporan
+report_open: Kirim laporan secara pribadi ke
+report_pending: Panitia sedang menyiapkan alamat khusus untuk menerima laporan. Alamat ini akan tersedia di sini sebelum pendaftaran dibuka.
+report_team: Tim penanganan insiden
+description: "Panggilan pembicara Mini PyCon Jakarta. Pilih format dan siapkan usulan materi Python kamu."
+links: {program: Program, speakers: Panduan pembicara, venue: Lokasi, faq: FAQ}
+propose: Tulis draf
+speaker_heading: Panggilan pembicara
+speaker_text: "Ceritakan apa yang kamu coba, bagaimana hasilnya, dan apa yang bisa diterapkan oleh pengguna Python lainnya."
+speaker_guide: Isi usulan
+formats_heading: Pilih format sesi
+languages: Bahasa Indonesia atau Inggris
+formats:
+  - [Lightning Talk, "7 menit", "Bagikan satu kiat Python yang bisa langsung dicoba peserta. Tunjukkan cara pintas atau sebaris kode yang hasilnya mengejutkan."]
+  - [Short Talk, "15 menit", "Jelaskan satu contoh sederhana dengan Python. Tunjukkan masalahnya, cara kamu mengatasinya, dan pelajaran yang kamu dapat."]
+  - [Regular Talk, "30 menit", "Bahas proyek Python secara mendalam. Ceritakan keputusan yang kamu ambil, pertimbangannya, dan dampaknya."]
+proposal_heading: Siapkan usulanmu
+guidance:
+  - "Beri judul yang spesifik dan pilih format sesi."
+  - "Jelaskan siapa yang akan terbantu, prasyaratnya, dan apa yang akan dipelajari peserta."
+  - "Sertakan garis besar materi dan perkenalan singkat."
+cfp_pending: Halaman pengajuan materi sedang disiapkan. Kamu bisa menulis draf sekarang dan mengirimnya saat tautan tersedia.
+cfp: Ajukan materi
+deadline: Batas pengajuan
+draft_talk: Tulis draf materi
+tool_description: "Unduh berkas teks untuk menyimpan usulan materimu. Draf ini tetap di perangkatmu sampai kamu mengirimkannya sendiri."
+format: Format
+abstract: Abstrak dan hasil pembelajaran
+audience: Sasaran peserta dan prasyarat
+outline: Garis besar materi
+bio: Profil singkat pembicara
+city: Kota
+faq:
+  - ["Bolehkah saya menjadi pembicara untuk pertama kali?", "Tentu. Mulailah dengan contoh dari pengalaman sendiri. Ceritakan masalah yang kamu hadapi, cara mengatasinya, dan apa yang sekarang akan kamu lakukan secara berbeda."]
+  - ["Topik apa yang bisa saya ajukan?", "Kami menyambut materi tentang Python untuk pengembangan web, data, otomasi, pengujian, infrastruktur, dan komunitas. Jelaskan kaitannya dengan Python di dalam abstrak."]
+  - ["Bahasa apa yang bisa digunakan?", "Kamu bisa mengajukan sesi dalam bahasa Indonesia atau Inggris. Tulislah abstrak dalam bahasa yang akan kamu gunakan saat presentasi."]
+  - ["Bagaimana cara mengirim materi?", "Kirim usulan melalui halaman pengajuan materi saat pendaftaran pembicara dibuka. Fitur draf hanya membuat berkas teks di perangkatmu. Mengunduh berkas tidak mengirim usulan."]
+  - ["Bagaimana cara melaporkan masalah?", "Baca Kode Etik untuk mengetahui cara melapor dan tindak lanjut dari panitia. Saat acara berlangsung, kamu bisa meminta percakapan pribadi di meja informasi."]

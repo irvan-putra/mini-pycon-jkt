@@ -1,0 +1,24 @@
+# Proposed edition. Do not switch to public mode until these details are verified.
+name: Mini PyCon
+region: Jakarta
+show_program: false
+year: 2027
+draft: true
+name_approved: false
+registration_url: ""
+cfp_url: ""  # The public pretalx event CFP URL, e.g. https://your-host/your-event/cfp
+cfp_deadline: {en: "", id: ""}
+contact_email: ""
+conduct_email: ""
+conduct_team: ""
+organizer: ""
+# Leave blank until confirmed. Both languages use the same structure.
+date: {en: "", id: ""}
+venue: {en: "", id: ""}
+maps_url: ""
+zone: WIB
+# Add only agreed sponsors. Example entry: {name: Example, url: "https://example.org"}
+sponsors: []
+# Use the same keys as 'speaker' in program.yml. A speaker may have multiple sessions.
+# e.g. speaker_id: {name: Your Name, en: Bio in English, id: Bio in Indonesian}
+speakers: {}

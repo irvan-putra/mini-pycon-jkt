@@ -1,0 +1,74 @@
+# Draft agenda. Time and category are shared by both languages.
+- key: open
+  start: "09:00"
+  end: "09:20"
+  kind: community
+  en: [Welcome to Mini PyCon Jakarta, "Meet the organizers, meet another participant, and learn where to get help during the day."]
+  id: [Selamat datang di Mini PyCon Jakarta, "Kenali panitia, berkenalan dengan peserta lain, dan pelajari cara mendapatkan bantuan selama acara."]
+- key: first-pr
+  start: "09:20"
+  end: "10:00"
+  kind: talk
+  speaker: ""
+  en: ["Your first Python contribution", "Follow a bug report through a small open-source project. We’ll reproduce the issue, add a failing test, fix the code, and write a useful pull request."]
+  id: ["Kontribusi pertamamu untuk proyek Python", "Ikuti perjalanan sebuah laporan bug di proyek sumber terbuka. Kita akan mereproduksi masalah, menulis pengujian, memperbaiki kode, dan membuat pull request."]
+- key: api
+  start: "10:00"
+  end: "10:40"
+  kind: talk
+  speaker: ""
+  en: ["From script to service with FastAPI", "Turn a local Python script into an API for checking train departures. Explore request validation, helpful error messages, and tests that run without a network connection."]
+  id: ["Dari skrip ke layanan dengan FastAPI", "Ubah skrip Python menjadi API untuk mengecek jadwal keberangkatan kereta. Pelajari validasi masukan, pesan kesalahan, dan pengujian tanpa koneksi internet."]
+- key: coffee
+  start: "10:40"
+  end: "11:00"
+  kind: break
+  en: ["Coffee break", "Take a breather and meet other attendees before the data session."]
+  id: ["Rehat kopi", "Beristirahat dan berkenalan dengan peserta lain sebelum sesi data."]
+- key: data
+  start: "11:00"
+  end: "11:45"
+  kind: talk
+  speaker: ""
+  en: ["Reading Indonesia’s open data with Python", "Explore a public dataset from Indonesia. Start with a messy CSV file, check the units and missing values, then build one chart that answers a specific question."]
+  id: ["Membaca data terbuka Indonesia dengan Python", "Kita akan merapikan berkas CSV, mengecek satuan dan nilai yang hilang, lalu membuat grafik untuk menjawab satu pertanyaan dari data publik Indonesia."]
+- key: lunch
+  start: "11:45"
+  end: "13:00"
+  kind: break
+  en: ["Lunch and prayer break", "Time for lunch, prayer, or a quiet break before the afternoon talks."]
+  id: ["Istirahat, makan siang, dan ibadah", "Waktu untuk makan siang, beribadah, atau beristirahat sebelum sesi siang."]
+- key: static-site
+  start: "13:00"
+  end: "13:30"
+  kind: talk
+  speaker: ""
+  en: ["Build a conference website with Python", "A practical guide to using Pelican, templates and structured data to publish a conference website."]
+  id: ["Membuat situs konferensi dengan Python", "Pelajari cara menggunakan Pelican, templat, dan data terstruktur untuk menerbitkan situs konferensi."]
+- key: iterators
+  start: "13:30"
+  end: "13:45"
+  kind: talk
+  speaker: ""
+  en: ["One line at a time", "See how Python generators handle a file too big for memory."]
+  id: ["Sebaris demi sebaris", "Lihat bagaimana generator Python memproses berkas yang ukurannya melebihi kapasitas memori."]
+- key: testing
+  start: "13:45"
+  end: "14:15"
+  kind: talk
+  speaker: ""
+  en: ["The hidden cost of a slow test suite", "Use pytest’s timing report to find slow tests and speed up the feedback loop without losing coverage."]
+  id: ["Ketika pengujian Python terlalu lama", "Pakai laporan durasi pytest untuk menemukan pengujian yang lambat dan mempersingkat waktu tunggu tanpa mengurangi cakupan."]
+- key: tips
+  start: "14:15"
+  end: "14:30"
+  kind: talk
+  speaker: ""
+  en: ["A closer look at Python tracebacks", "A short example of finding the original cause of a chained exception."]
+  id: ["Memahami traceback Python", "Contoh singkat untuk melacak penyebab awal dalam rangkaian pengecualian."]
+- key: close
+  start: "14:30"
+  end: "15:00"
+  kind: community
+  en: ["Community introductions and closing", "Find a local Python group, compare notes with other participants, and plan a follow-up contribution."]
+  id: ["Perkenalan komunitas dan penutupan", "Temukan grup Python di kotamu, bertukar catatan dengan peserta lain, dan rencanakan kontribusi berikutnya."]
