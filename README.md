@@ -50,7 +50,57 @@ make serve PYTHON=python
 To inspect or edit the site's Penpot designs through an AI agent via the [Penpot MCP](https://github.com/penpot/penpot-mcp) server:
 
 1. Start the Penpot MCP server and plugin locally. By default, the plugin UI runs at `http://localhost:4400/` and the Streamable HTTP MCP endpoint runs at `http://localhost:4401/mcp`.
-2. Register the Penpot MCP server in your MCP client configuration (for Antigravity, `~/.gemini/config/mcp_config.json`):
+2. Register the Penpot MCP server in your client:
+
+**Codex** — add to `~/.codex/config.toml` or `.codex/config.toml` in a trusted project:
+
+```toml
+[mcp_servers.penpot]
+url = "http://localhost:4401/mcp"
+```
+
+Check the connection with `codex mcp list` or `/mcp` inside Codex. The ChatGPT desktop app, Codex CLI, and IDE extension share this configuration.
+
+**OpenCode** — add to `opencode.jsonc` in the project root or `~/.config/opencode/opencode.jsonc`:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "penpot": {
+        "type": "remote",
+        "url": "http://localhost:4401/mcp"
+      }
+    }
+  }
+}
+```
+
+Alternatively, run `opencode mcp add penpot --url http://localhost:4401/mcp`, then check it with `opencode mcp list` or `/mcps`. In OpenCode V2, server names live under `mcp.servers`.
+
+**DSH** — create a local overlay, for example `penpot-mcp.cordis.yml`:
+
+```yaml
+- insert:
+    - id: penpot-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: penpot
+        transport: streamable-http
+        url: http://localhost:4401/mcp
+        failOnStartupError: true
+```
+
+Start DSH with the overlay:
+
+```sh
+dsh web --patch "$PWD/penpot-mcp.cordis.yml"
+```
+
+Use `dsh tui --patch "$PWD/penpot-mcp.cordis.yml"` for the TUI profile. To keep the server enabled across runs, merge the `insert` entry into `~/.dsh/profiles/<profile>/cordis.patch.yml` instead of passing `--patch`. DSH exposes the tools as `mcp__penpot__*`.
+
+**Antigravity and other `mcpServers` clients** — add to `~/.gemini/config/mcp_config.json`:
 
 ```json
 {
