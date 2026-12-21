@@ -1,6 +1,6 @@
 # Mini PyCon Jakarta
 
-Static bilingual website (English and Bahasa Indonesia) for **Mini PyCon Jakarta**, built with [Pelican](https://getpelican.com/), structured YAML data, and Markdown—requiring no backend or database. It features a custom Betawi-inspired theme, Call for Speakers guidance with an offline local proposal drafter, Code of Conduct pages, automated HTML/asset validation, and static deployment via GitHub Actions, Vercel, or Docker.
+Static bilingual website (English and Bahasa Indonesia) for **Mini PyCon Jakarta**, built with [Pelican](https://getpelican.com/), structured YAML data, and Markdown—requiring no backend or database. It features a custom Betawi-inspired theme, Call for Speakers guidance with an offline local proposal drafter, Code of Conduct pages, automated HTML/asset validation, and static deployment via GitHub Pages (GitHub Actions) or Docker.
 
 > **Current status (draft):** Working edition `2027` in Call for Speakers mode, showing **Lightning Talk** (7 minutes), **Short Talk** (15 minutes), and **Regular Talk** (30 minutes) in both languages. Talk durations, submission deadline, program, attendee registration, and incident mailbox are not yet live and should be confirmed before launch.
 
@@ -160,32 +160,25 @@ The `show_program: false` setting removes the agenda from the generated HTML. Th
 - Review the draft labels and set draft to false when ready. Noindex alone does not restrict access. Run `make release-check` to check for missing fields. This optional editorial checklist does not guarantee grant eligibility.
 - For the [PSF conference grant](https://www.python.org/psf/grants/), prepare an attendance estimate, an itemized budget, sponsor information, any previous reports, a public call for proposals or schedule, a registration page, and a published incident-reporting route.
 
-## GitHub Actions and Vercel
+## GitHub Actions and GitHub Pages
 
-The workflow in `.github/workflows/vercel.yml` builds the English and Indonesian site with Python 3.12, runs `make check`, and checks the JavaScript syntax. Each successful build saves the contents of `dist/` as the **mini-pycon-jakarta** artifact for seven days. The build works without Vercel credentials.
+The workflow in `.github/workflows/pages.yml` builds the English and Indonesian site with Python 3.12, runs `make check`, and checks the JavaScript syntax. Each successful build saves the contents of `dist/` as the **mini-pycon-jakarta** artifact for seven days.
 
 | Trigger | Result |
 |---|---|
-| Pull request or branch push | Build and test. Pull requests never deploy. |
-| Push to `main` with the repository variable `VERCEL_AUTO_PREVIEW=true` | Build, test and deploy a preview. |
-| Manual run with `preview` | Deploy the selected branch to a Vercel preview URL. |
-| Manual run with `production` | Deploy to production from `main` only. |
+| Pull request, non-`main` branch push, or manual run on another branch | Build and test only. Never deploys. |
+| Push to `main` | Build, test, and deploy `dist/` to GitHub Pages. |
+| Manual run (`workflow_dispatch`) on `main` | Build, test, and deploy `dist/` to GitHub Pages. |
 
 ### Set up the first deployment
 
-1. Push the Git repository from the bundle to GitHub, including the hidden `.github/` directory. Keep the repository private while it contains unpublished planning material. Use `main` as the default branch.
-2. Create or choose a Vercel project for the static site. This workflow uses the [Vercel Build Output API](https://vercel.com/docs/build-output-api/primitives) and requires no server-side Python runtime. The included `vercel.json` disables automatic Git deployments to avoid a second build or an unintended production release. Confirm [Deployment Protection](https://vercel.com/docs/deployment-protection) before sharing any draft preview.
-3. In GitHub **Settings → Environments**, create `preview` and `production`. Limit production to `main` and preview to branches maintained by trusted collaborators. For each environment, add the three secrets below. Use a distinct project-scoped token per environment. See [Vercel's external pipeline guide](https://vercel.com/docs/git/external-pipelines).
-4. In **Actions → Pelican and Vercel → Run workflow**, select `main` and `preview`. Open the deployment link in the run summary. For automatic previews on `main`, set the optional Actions repository variable `VERCEL_AUTO_PREVIEW` to `true`.
-5. When ready, review the launch checklist and select `production` in a manual run. This can put the site on a public domain. The `draft` flag controls page labels and search indexing only. The separate `make release-check` editorial checklist is optional.
+1. Push the repository to GitHub, including `.github/workflows/pages.yml`, with `main` as the default branch. Note that GitHub Pages on a **private** repository requires a paid GitHub plan, and published Pages sites are publicly accessible unless access control is configured on GitHub Enterprise Cloud.
+2. In GitHub **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push to `main` or run **Actions → Pelican and GitHub Pages → Run workflow** on `main`. Once complete, the live site URL appears in the workflow run under the `github-pages` environment. Every push to `main` publishes automatically, even while `draft: true` (the `draft` flag controls page labels and `noindex,nofollow` only, not access control; `make release-check` is optional).
+4. *(Optional)* To use a custom domain, add your DNS records and configure the domain with **Enforce HTTPS** in **Settings → Pages**. Because all page and asset links are relative, the site works both under a repository subpath (for example, `https://pyconid.github.io/mini-pycon-jkt/`) and on a custom domain.
+5. *(Optional)* Set the Actions repository variable `CFP_URL` to override `cfp_url` in `data/event.yml` (see [Connect the call for speakers](#connect-the-call-for-speakers)). Leave it unset to use `data/event.yml`.
 
-| GitHub environment secret | Value |
-|---|---|
-| `VERCEL_TOKEN` | A [Vercel access token](https://vercel.com/account/tokens) for the target project |
-| `VERCEL_ORG_ID` | The owning team or account ID, also recorded as `orgId` after running `vercel link` locally |
-| `VERCEL_PROJECT_ID` | The project ID from Vercel project settings or `projectId` in the local link file |
-
-The optional Actions repository variable `CFP_URL` overrides the public speaker submission link. Leave it unset to use `data/event.yml`. The deployment job downloads the checked artifact from the same run into `.vercel/output/static/`. It uploads the static site with `vercel deploy --prebuilt`. Only the publish step receives Vercel credentials. The repository, draft program data, and Python environment stay out of the deployment.
+Only the checked `dist/` output is uploaded to the Pages artifact and deployed by the `deploy` job, which is the only job granted `pages: write` and `id-token: write`. Deployments target the `github-pages` environment and run sequentially (`cancel-in-progress: false`). The repository source, unpublished program data, and Python environment stay out of the deployment.
 
 ## Alternative hosting
 

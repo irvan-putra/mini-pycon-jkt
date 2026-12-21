@@ -68,6 +68,3 @@ htmlcov/
 # Operating system files
 .DS_Store
 Thumbs.db
-
-# Vercel local project metadata
-.vercel/
