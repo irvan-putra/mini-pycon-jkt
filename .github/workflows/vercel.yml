@@ -1,0 +1,112 @@
+name: Pelican and Vercel
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Vercel deployment target (production requires main)
+        type: choice
+        required: true
+        default: preview
+        options:
+          - preview
+          - production
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and check both languages
+    if: github.event_name != 'push' || github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check production branch
+        if: inputs.target == 'production' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Choose the main branch for production."
+          exit 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install Pelican
+        run: python -m pip install -r requirements.txt
+
+      - name: Build Pelican and validate pages, assets and speaker forms
+        env:
+          PRETALX_CFP_URL: ${{ vars.PRETALX_CFP_URL }}
+        run: |
+          # Leave the event file in control when the optional variable is absent.
+          if [[ -z "$PRETALX_CFP_URL" ]]; then unset PRETALX_CFP_URL; fi
+          make check PYTHON=python
+          node --check dist/theme/site.js
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mini-pycon-jakarta
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy to Vercel (${{ inputs.target || 'preview' }})
+    needs: build
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+       vars.VERCEL_AUTO_PREVIEW == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: ${{ inputs.target || 'preview' }}
+      url: ${{ steps.publish.outputs.url }}
+    concurrency:
+      group: vercel-${{ inputs.target || 'preview' }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install the Vercel CLI
+        run: npm install --global --ignore-scripts --no-audit --no-fund vercel@69.6.1
+
+      # Only the static artifact from this run enters the deployment job.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mini-pycon-jakarta
+          path: .vercel/output/static
+
+      - name: Prepare Vercel Build Output API files
+        run: |
+          test -f .vercel/output/static/index.html
+          test -f .vercel/output/static/id.html
+          printf '%s\n' '{"version":3}' > .vercel/output/config.json
+
+      - name: Publish the checked site
+        id: publish
+        env:
+          TARGET: ${{ inputs.target || 'preview' }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          : "${VERCEL_TOKEN:?Set VERCEL_TOKEN in the GitHub environment}"
+          : "${VERCEL_ORG_ID:?Set VERCEL_ORG_ID in the GitHub environment}"
+          : "${VERCEL_PROJECT_ID:?Set VERCEL_PROJECT_ID in the GitHub environment}"
+          url="$(vercel deploy --prebuilt --yes --environment "$TARGET")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "[Open the Vercel $TARGET deployment]($url)" >> "$GITHUB_STEP_SUMMARY"
