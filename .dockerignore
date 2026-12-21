@@ -1,0 +1,8 @@
+.git
+.venv
+.openai
+dist
+**/__pycache__
+*.zip
+pretalx/
+.vercel/
