@@ -17,21 +17,45 @@ The last two commands use GitHub. The gitlink at `pretalx/` points to [pretalx](
 
 If working from a Git remote where the parent repository has already been pushed, use `git clone --recurse-submodules` with that remote. To update pretalx, review an upstream release and its migration notes, check out the chosen tag inside the submodule, and commit the resulting gitlink change in the parent.
 
-## Preview and rebuild
+## Build and preview
 
-Open `dist/index.html` or `dist/id.html` directly. To preview the prebuilt output over HTTP, run `python3 -m http.server 8000 --directory dist --bind 127.0.0.1` and open [localhost](http://127.0.0.1:8000/).
+The project uses [uv](https://docs.astral.sh/uv/) for local dependency management and build commands. Dependencies and the Python version constraint live in `pyproject.toml`; `uv.lock` pins the resolved packages. Use Python 3.11 or later. The project was tested with Python 3.12 and Pelican 4.12.0.
 
-Use Python 3.11 or later. The project was tested with Python 3.12 and Pelican 4.12.0.
+```sh
+git clone https://github.com/pyconid/mini-pycon-jkt.git
+cd mini-pycon-jkt
+uv sync --frozen
+make build
+```
+
+`uv sync --frozen` creates `.venv` and installs the locked dependencies. Make targets run Python through `uv run --frozen` by default, so you do not need to activate `.venv`. `make build` renders `content/pages` into `dist/` with `pelicanconf.py` and replaces the previous output. Open `dist/index.html` or `dist/id.html` directly in a browser.
+
+To build and validate in one step, run `make check`. It runs the same build, then `scripts/check.py` checks the generated pages, language pairs, links, dialogs, assets and talk formats. `make release-check` adds the editorial launch checklist.
+
+To preview over HTTP, run `make serve` to build, check and serve the site at [http://127.0.0.1:8000/](http://127.0.0.1:8000/). To serve the existing output without rebuilding, run:
+
+```sh
+python3 -m http.server 8000 --directory dist --bind 127.0.0.1
+```
+
+Without Make, run:
+
+```sh
+uv run --frozen python -m pelican content -s pelicanconf.py --delete-output-directory
+uv run --frozen python scripts/check.py
+```
+
+To use pip instead of uv, install `requirements.txt` and pass `PYTHON=python` to Make:
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-make check
-make serve
+make check PYTHON=python
 ```
 
-Without Make, use `python -m pelican content -s pelicanconf.py` followed by `python scripts/check.py`. The Make build replaces dist. Keep edits in the source tree.
+`requirements.txt` mirrors the runtime dependencies for pip-based setups, the container build, and GitHub Actions.
+Keep edits in the source tree, not in `dist/`.
 
 ## Connect the call for speakers to pretalx
 
