@@ -1,5 +1,8 @@
-PYTHON ?= python3
-.PHONY: build check serve release-check
+UV ?= uv
+PYTHON ?= $(UV) run --frozen python
+.PHONY: sync build check serve release-check
+sync:
+	$(UV) sync --frozen
 build:
 	$(PYTHON) -m pelican content -s pelicanconf.py --delete-output-directory
 check: build
