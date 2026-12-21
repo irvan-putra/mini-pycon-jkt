@@ -34,11 +34,11 @@ AUTHOR_FEED_RSS = None
 # Keep the proposal system separate from the static files.
 import os
 from urllib.parse import urlsplit
-EVENT["cfp_url"] = os.environ.get("PRETALX_CFP_URL", EVENT["cfp_url"]).strip()
+EVENT["cfp_url"] = os.environ.get("CFP_URL", EVENT["cfp_url"]).strip()
 if EVENT["cfp_url"]:
     cfp = urlsplit(EVENT["cfp_url"])
     if (cfp.scheme != "https" or not cfp.hostname or cfp.username is not None
             or cfp.hostname in {"github.com", "www.github.com"} or cfp.query or cfp.fragment):
-        raise ValueError("Use the public HTTPS pretalx CfP address without credentials or tokens.")
+        raise ValueError("Use a public HTTPS CfP address without credentials or tokens.")
 if not EVENT["show_program"]:
     PROGRAM = []

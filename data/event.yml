@@ -6,7 +6,7 @@ year: 2027
 draft: true
 name_approved: false
 registration_url: ""
-cfp_url: ""  # The public pretalx event CFP URL, e.g. https://your-host/your-event/cfp
+cfp_url: ""  # Public HTTPS CFP submission URL, e.g. https://cfp.example.org/mini-pycon-jakarta
 cfp_deadline: {en: "", id: ""}
 contact_email: ""
 conduct_email: ""

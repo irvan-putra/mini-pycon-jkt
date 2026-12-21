@@ -80,7 +80,7 @@ def validate(release):
             else:
                 check(not page.sessions and "program" not in page.ids and "proposal" in page.ids, f"CFP mode failed in {name}")
                 check(not any(s[page.lang][0] in body for s in agenda), "Unpublished agenda found")
-            cfp = os.environ.get("PRETALX_CFP_URL", event["cfp_url"]).strip()
+            cfp = os.environ.get("CFP_URL", event["cfp_url"]).strip()
             expected_formats = ["Lightning Talk", "Short Talk", "Regular Talk"]
             check([f[0] for f in read(page.lang)["formats"]] == expected_formats, "Wrong talk formats")
             if not event["show_program"] or cfp:
@@ -88,7 +88,7 @@ def validate(release):
                 check(re.findall(r"<h3>(.*?)</h3>", cards) == expected_formats, f"Wrong format cards in {name}")
                 check(re.findall(r"<option>(.*?)</option>", body) == expected_formats, f"Wrong proposal choices in {name}")
             if cfp:
-                check(cfp in page.urls, "Missing pretalx link")
+                check(cfp in page.urls, "Missing CFP link")
         for ident in page.buttons:
             check(ident in page.ids, f"Missing dialog {ident}")
         for url in page.urls:
@@ -110,7 +110,7 @@ def validate(release):
             check(event[field], f"Unconfirmed field: {field}")
         for field in ("date", "venue"):
             check(all(event[field][code] for code in ("en","id")), f"Unconfirmed field: {field}")
-        check(event["speakers"] or event["cfp_url"] or os.getenv("PRETALX_CFP_URL"), "Provide a program with confirmed speakers or a live CFP.")
+        check(event["speakers"] or event["cfp_url"] or os.getenv("CFP_URL"), "Provide a program with confirmed speakers or a live CFP.")
     if errors:
         sys.exit("\n".join(errors))
     print(f"Validated {len(pages)} pages, {len(agenda)} source agenda entries, language pairs, times, links, dialogs, fonts and assets.")

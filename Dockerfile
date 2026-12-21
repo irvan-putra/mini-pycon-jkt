@@ -7,7 +7,7 @@ COPY data data
 COPY theme theme
 COPY content content
 COPY scripts scripts
-ARG PRETALX_CFP_URL
+ARG CFP_URL
 RUN python -m pelican content -s pelicanconf.py && python scripts/check.py
 
 FROM nginxinc/nginx-unprivileged:alpine

@@ -4,5 +4,4 @@
 dist
 **/__pycache__
 *.zip
-pretalx/
 .vercel/

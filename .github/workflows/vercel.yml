@@ -34,7 +34,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          submodules: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -46,10 +45,10 @@ jobs:
 
       - name: Build Pelican and validate pages, assets and speaker forms
         env:
-          PRETALX_CFP_URL: ${{ vars.PRETALX_CFP_URL }}
+          CFP_URL: ${{ vars.CFP_URL }}
         run: |
           # Leave the event file in control when the optional variable is absent.
-          if [[ -z "$PRETALX_CFP_URL" ]]; then unset PRETALX_CFP_URL; fi
+          if [[ -z "$CFP_URL" ]]; then unset CFP_URL; fi
           make check PYTHON=python
           node --check dist/theme/site.js
 
