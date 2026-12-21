@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap policy">
+{% if EVENT.draft %}<div class="eyebrow">{{ icon('spark') }} {{ t.conduct_draft }}</div>{% endif %}
+<h1>{{ t.conduct }}</h1>
+<section class="report">
+<h2>{{ t.report }}</h2>
+{% if EVENT.conduct_email %}<p>{{ t.report_open }} <a href="mailto:{{ EVENT.conduct_email }}">{{ EVENT.conduct_email }}</a>.</p>
+{% if EVENT.conduct_team %}<p>{{ t.report_team }} · {{ EVENT.conduct_team }}</p>{% endif %}
+{% else %}<p>{{ t.report_pending }}</p>{% endif %}
+</section>
+{{ page.content|safe }}
+<a href="{{ home }}#{{ 'program' if EVENT.show_program else 'speakers' }}" class="btn primary">{{ icon('calendar' if EVENT.show_program else 'mic') }} {{ t.back if EVENT.show_program else t.links.speakers }}</a>
+</article>
+{% endblock %}

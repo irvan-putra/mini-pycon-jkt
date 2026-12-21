@@ -1,0 +1,77 @@
+{% from "icons.html" import icon %}
+{% set lang = page.lang %}
+{% set ind = lang == "id" %}
+{% set t = COPY[lang] %}
+{% set ishome = page.slug in ['index','id'] %}
+{% set home = 'id.html' if ind else 'index.html' %}
+{% set prefix = '' if ishome else home %}
+{% set coc = 'kode-etik.html' if ind else 'code-of-conduct.html' %}
+{% set sections = ['program','speakers','venue','faq'] if EVENT.show_program else ['speakers','venue','faq'] %}
+{% macro logo() %}
+<a class="brand" href="{{ home }}"><img alt="" src="theme/mark.svg" width="47" height="43"><span>{{ EVENT.name }}<b class="city"> {{ EVENT.region }}</b></span></a>
+{% endmacro %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% if EVENT.draft %}<meta name="robots" content="noindex,nofollow">{% endif %}
+  <meta name="theme-color" content="#00754a">
+  <meta name="description" content="{{ t.description if ishome else t.conduct ~ ' · ' ~ EVENT.name ~ ' ' ~ EVENT.region }}">
+  <title>{% if not ishome %}{{ t.conduct }} · {% endif %}{{ EVENT.name }} {{ EVENT.region }} {{ EVENT.year }}</title>
+  <link rel="alternate" hreflang="en" href="{{ 'index.html' if ishome else 'code-of-conduct.html' }}">
+  <link rel="alternate" hreflang="id" href="{{ 'id.html' if ishome else 'kode-etik.html' }}">
+  <link rel="icon" href="theme/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="theme/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="theme/site.css">
+  <script src="theme/site.js" defer></script>
+</head>
+<body data-edition="{{ EVENT.year }}">
+<a href="#main" class="skip">{{ t.skip }}</a>
+<header>
+  <div class="wrap head">
+    {{ logo() }}
+    <nav id="nav" aria-label="{{ t.menu }}">
+      {% for anchor in sections %}<a href="{{ prefix }}#{{ anchor }}">{{ t.links[anchor] }}</a>{% endfor %}
+      <a href="{{ coc }}" {{ 'aria-current=page' if not ishome else '' }}>{{ t.conduct }}</a>
+    </nav>
+    <div class="actions">
+      <div class="lang" role="group" aria-label="{{ t.language }}">
+        {{ icon("globe") }}
+        {% for code, label in [('en','English'),('id','Bahasa Indonesia')] %}
+        {% if lang == code %}<span aria-current="true" lang="{{ code }}">{{ code|upper }}</span>
+        {% else %}<a class="switch" hreflang="{{ code }}" lang="{{ code }}" aria-label="{{ label }}" href="{{ ('index.html' if ishome else 'code-of-conduct.html') if code == 'en' else ('id.html' if ishome else 'kode-etik.html') }}">{{ code|upper }}</a>{% endif %}
+        {% if loop.first %}<i aria-hidden="true"></i>{% endif %}
+        {% endfor %}
+      </div>
+      {% if EVENT.cfp_url %}<a href="{{ EVENT.cfp_url }}" class="btn yellow small">{{ icon('mic') }} {{ t.cfp }}</a>
+      {% elif not EVENT.show_program and ishome %}<button data-open="draft" class="btn yellow small">{{ icon('mic') }} {{ t.propose }}</button>
+      {% elif not EVENT.show_program %}<a href="{{ home }}#proposal" class="btn yellow small">{{ icon('mic') }} {{ t.propose }}</a>
+      {% else %}<button class="btn yellow small" data-open="register">{{ icon('ticket') }} {{ t.register }}</button>{% endif %}
+      <button class="menu plain" aria-expanded="false" aria-controls="nav" aria-label="{{ t.menu }}">{{ icon('menu') }}</button>
+    </div>
+  </div>
+</header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer>
+  <div class="wrap foot">
+    {{ logo() }}
+    <span>{% if EVENT.draft %}{{ t.draft_footer }}{% else %}{{ EVENT.region }} · {{ EVENT.year }}{% endif %}</span>
+    {% if EVENT.organizer %}<span>{{ t.organizer }} {{ EVENT.organizer }}</span>{% endif %}
+    {% if EVENT.contact_email %}<a href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}</a>{% endif %}
+    <a href="{{ coc }}">{{ t.conduct }}</a>
+  </div>
+</footer>
+{% if EVENT.show_program or EVENT.registration_url %}<dialog id="register" aria-labelledby="registerTitle">
+  <button class="plain shut" data-close aria-label="{{ t.close }}">{{ icon('close') }}</button>
+  <div class="stamp">{{ icon('ticket') }}</div>
+  {% if EVENT.registration_url %}
+    <h2 id="registerTitle">{{ t.reg_open }}</h2><p>{{ EVENT.date[lang] }} · {{ EVENT.venue[lang] }}</p>
+    <a class="btn primary" href="{{ EVENT.registration_url }}">{{ t.reg_link }}</a>
+  {% else %}
+    <h2 id="registerTitle">{{ t.closed }}</h2><p>{{ t.register_info }}</p>
+    <a class="btn primary" data-close href="{{ prefix }}#{{ 'program' if EVENT.show_program else 'speakers' }}">{{ icon('calendar' if EVENT.show_program else 'mic') }} {{ t.hero_button if EVENT.show_program else t.links.speakers }}</a>
+  {% endif %}
+</dialog>{% endif %}
+</body>
+</html>

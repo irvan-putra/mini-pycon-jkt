@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero wrap">
+  <div class="intro">
+    <div class="eyebrow">
+      <span class="flag" aria-hidden="true"></span>
+      <span>{{ ('Edisi ' ~ EVENT.year) if ind else (EVENT.year ~ ' edition') }}</span>
+      <span class="sep"></span>
+      <span>{{ t.planning if EVENT.draft else EVENT.date[lang] }}</span>
+    </div>
+    <h1>{{ EVENT.name }}<br><span>{{ EVENT.region }}<svg viewBox="0 0 320 25" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--gold)" d="M2 19Q94-7 302 5Q320 7 317 13Q314 18 291 16Q166 7 10 25Q-1 25 2 19"/></svg></span></h1>
+    <div class="summary">{{ page.content|safe }}</div>
+    <div class="cta">
+      {% if EVENT.show_program %}<a href="#program" class="btn primary">{{ icon('calendar') }}{{ t.hero_button }}</a>
+      {% else %}<a href="#speakers" class="btn primary">{{ icon('mic') }}{{ t.speaker_heading }}</a>{% endif %}
+      <a href="#venue" class="btn white">{{ icon('location') }}{{ t.info }}</a>
+    </div>
+  </div>
+  <img class="mascot" src="theme/sanca-monas.png" alt="{{ t.alt }}" width="1470" height="1070" fetchpriority="high">
+</section>
+{% if EVENT.show_program %}
+<section id="program" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ icon('spark') }}{{ t.program }}</h2>
+      <p class="zone">{{ icon('clock') }}{% if EVENT.draft %}{{ t.draft_agenda }} · {% endif %}{{ t.zone }} {{ EVENT.zone }}</p>
+    </div>
+    <div class="filters" role="group" aria-label="{{ t.filters }}">
+      {% for k,label in t.categories.items() %}
+      <button data-filter="{{ k }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{% if k == 'saved' %}{{ icon('bookmark') }}{% endif %}{{ label }}{% if k == 'saved' %}<span id="count">0</span>{% endif %}</button>
+      {% endfor %}
+    </div>
+    <div id="agenda" data-save="{{ t.save }}" data-remove="{{ t.remove }}" data-temporary="{{ t.temporary }}">
+      {% for s in PROGRAM %}
+      {% set speaker = EVENT.speakers.get(s.speaker) if s.speaker else none %}
+      <div class="slot" data-kind="{{ s.kind }}" data-key="{{ s.key }}">
+        <details>
+          <summary>
+            <span class="time"><time>{{ s.start }}</time> – <time>{{ s.end }}</time></span>
+            <span class="tag {{ s.kind }}">{{ t.labels[s.kind] }}</span>
+            <span class="session">{{ s[lang][0] }}</span>
+            <span class="plus">{{ icon('plus') }}</span>
+          </summary>
+          <div class="session-copy">
+            {% if speaker %}<strong>{{ speaker.name }}</strong>{% endif %}
+            <p>{{ s[lang][1] }}</p>
+          </div>
+        </details>
+        <button class="plain bookmark" aria-label="{{ t.save }} · {{ s[lang][0] }}" aria-pressed="false">{{ icon('bookmark') }}</button>
+      </div>
+      {% endfor %}
+      <div id="empty" hidden><p>{{ t.empty }}</p><button class="btn white small" data-reset>{{ t.all }}</button></div>
+    </div>
+    <p id="saveNote" aria-live="polite" hidden>{{ t.local }}</p>
+  </div>
+</section>
+{% endif %}
+{% if not EVENT.show_program or EVENT.cfp_url %}
+<section class="band call" id="speakers">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ icon('spark') }}{{ t.formats_heading }}</h2>
+      <p class="zone">{{ icon('globe') }}{{ t.languages }}</p>
+    </div>
+    <div class="formats">
+    {% for name, duration, desc in t.formats %}
+      <article>
+        <div class="format-top">
+          <div class="format-icon">{{ icon(['bolt','code','mic'][loop.index0]) }}</div>
+          <span class="format-duration">{{ icon('clock') }}{{ duration }}</span>
+        </div>
+        <h3>{{ name }}</h3><p>{{ desc }}</p>
+      </article>
+    {% endfor %}
+    </div>
+    <div id="proposal" class="split">
+      <div>
+        <h2>{{ t.proposal_heading }}</h2>
+        <p>{{ t.speaker_text }}</p>
+        <ul>{% for entry in t.guidance %}<li>{{ entry }}</li>{% endfor %}</ul>
+      </div>
+      <div class="proposal-box">
+        <div class="proposal-head"><span class="proposal-mark">{{ icon("mic") }}</span>{{ t.speaker_heading }}</div>
+        {% if EVENT.cfp_deadline[lang] %}<p>{{ t.deadline }} · <strong>{{ EVENT.cfp_deadline[lang] }}</strong></p>{% endif %}
+        {% if EVENT.cfp_url %}<a href="{{ EVENT.cfp_url }}" class="btn primary">{{ t.cfp }}</a>
+        {% else %}<p>{{ t.cfp_pending }}</p>{% endif %}
+        <button class="btn yellow" data-open="draft">{{ t.draft_talk }}</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="wrap split" id="speakers">
+  <h2>{{ t.speakers }}</h2>
+  <div>{% for key, person in EVENT.speakers.items() %}<h3>{{ person.name }}</h3><p>{{ person[lang] }}</p>{% else %}<p>{{ t.pending }}</p>{% endfor %}</div>
+</section>
+{% endif %}
+<section class="wrap sponsors">
+  <h2>{{ t.sponsors if EVENT.sponsors else t.support }}</h2>
+  {% if EVENT.sponsors %}{% for sponsor in EVENT.sponsors %}<a class="textlink" href="{{ sponsor.url }}">{{ sponsor.name }}</a>{% endfor %}
+  {% else %}<p>{{ t.support_text }}</p>{% endif %}
+  {% if EVENT.contact_email %}<a class="btn white small" href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}</a>{% endif %}
+</section>
+<section id="venue">
+  <div class="wrap split">
+    <div>
+      <h2>{{ t.venue }}</h2>
+      {% if not EVENT.venue[lang] %}<p>{{ t.venue_text }}</p>{% endif %}
+      {% if EVENT.maps_url %}<a class="btn white small" href="{{ EVENT.maps_url }}">{{ t.map }}</a>{% endif %}
+    </div>
+    <dl>
+      <div><dt>{{ icon('location') }} {{ t.city }}</dt><dd>{{ EVENT.region }}</dd></div>
+      <div><dt>{{ icon('calendar') }} {{ t.dates }}</dt><dd>{{ EVENT.date[lang] or t.pending }}</dd></div>
+      <div><dt>{{ icon('location') }} {{ t.location }}</dt><dd>{{ EVENT.venue[lang] or t.pending }}</dd></div>
+      {% if EVENT.registration_url or EVENT.show_program %}<div><dt>{{ icon('ticket') }} {{ t.register }}</dt><dd><button data-open="register" class="textlink">{{ t.reg_open if EVENT.registration_url else t.closed }}</button></dd></div>{% endif %}
+    </dl>
+  </div>
+</section>
+<section class="wrap split faq" id="faq">
+  <div><h2>{{ t.faq_title }}</h2><a class="textlink" href="{{ coc }}">{{ t.conduct }}</a></div>
+  <div>{% for q,a in t.faq %}
+    <details><summary>{{ q }} <span class="plus">{{ icon('plus') }}</span></summary><p>{{ a }}</p></details>
+  {% endfor %}</div>
+</section>
+{% if not EVENT.show_program or EVENT.cfp_url %}<dialog id="draft" aria-labelledby="draftTitle">
+  <button class="plain shut" data-close aria-label="{{ t.close }}">{{ icon('close') }}</button>
+  <h2 id="draftTitle">{{ t.tool_heading }}</h2><p>{{ t.tool_description }}</p>
+  <form id="draftForm">
+    <label>{{ t.title }}<input required type="text" name="subject" maxlength="120" pattern=".*\S.*"></label>
+    <label>{{ t.format }}<select name="format">{% for name, duration, desc in t.formats %}<option>{{ name }}</option>{% endfor %}</select></label>
+    <label>{{ t.abstract }}<textarea required name="summary" rows="3" maxlength="1500"></textarea></label>
+    <label>{{ t.audience }}<input name="audience" maxlength="400"></label>
+    <label>{{ t.outline }}<textarea name="outline" rows="2" maxlength="2000"></textarea></label>
+    <label>{{ t.bio }}<textarea name="bio" rows="2" maxlength="800"></textarea></label>
+    <button class="btn primary" type="submit">{{ t.download }}</button>
+  </form>
+</dialog>{% endif %}
+{% endblock %}
