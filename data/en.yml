@@ -53,12 +53,12 @@ propose: Draft a talk
 speaker_heading: Call for speakers
 speaker_text: "Tell us what you tried, what happened, and what another Python developer could do with it."
 speaker_guide: What to include
-formats_heading: Choose a format
+formats_heading: Talk formats
 languages: English or Bahasa Indonesia
 formats:
-  - [Lightning Talk, "7 minutes", "Share one Python tip people can try right away. Show a handy shortcut or a surprising line of code."]
-  - [Short Talk, "15 minutes", "Walk through a small Python example. Show the problem, how you solved it, and what you learned."]
-  - [Regular Talk, "30 minutes", "Walk us through a Python project in depth. Explain your decisions, the trade-offs, and what changed as a result."]
+  - [Lightning Talk, "3 minutes", "Share one Python tip people can try right away. Show a handy shortcut or a surprising line of code."]
+  - [Short Talk, "10 minutes", "Walk through a small Python example. Show the problem, how you solved it, and what you learned."]
+  - [Regular Talk, "25 minutes", "Walk us through a Python project in depth. Explain your decisions, the trade-offs, and what changed as a result."]
 proposal_heading: Prepare your proposal
 guidance:
   - "Give your session a specific title and choose a format."
