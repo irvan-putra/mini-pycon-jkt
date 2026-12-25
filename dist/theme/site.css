@@ -27,7 +27,7 @@ p{color:var(--body);margin:1rem 0}
 .white{background:#fff}
 .btn.small{min-height:44px;font-size:.94rem;padding:.7rem 1.09rem;border-radius:11px;box-shadow:2px 3px 0 var(--ink)}
 .btn.small:hover{box-shadow:3px 5px 0 var(--ink)}
-.plain{display:inline-flex;align-items:center;justify-content:center;border-radius:11px;width:42px;height:42px}
+.plain{display:inline-flex;align-items:center;justify-content:center;border-radius:11px;width:44px;height:44px}
 .plain:hover{background:#d1f5dd;color:var(--green)}
 header{position:relative;z-index:5;border-bottom:var(--rule)}
 .head,.foot,.actions,.lang,.brand,nav{display:flex;align-items:center}
@@ -36,6 +36,8 @@ header{position:relative;z-index:5;border-bottom:var(--rule)}
 .brand img{width:1.8em;height:auto}
 nav{gap:clamp(1.2rem,2.35vw,2.35rem);font-weight:700;font-size:.96rem;letter-spacing:-.022em}
 nav a,.lang a{text-decoration:none}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
 nav a:hover,nav a[aria-current],.lang a:hover,.textlink:hover{color:var(--green);text-decoration:underline}
 .actions{gap:clamp(1rem,2.3vw,2.15rem)}
 .lang{gap:.45rem;font-size:.91rem;font-weight:800;line-height:2.6}
@@ -151,7 +153,8 @@ input,textarea{display:block;width:100%;margin-top:.4rem;border:var(--rule);padd
  .menu{display:flex}
  nav{display:none}
  nav.open{position:absolute;top:100%;right:0;left:0;background:var(--paper);padding:.7rem 5%;display:grid;gap:0;border-block:var(--rule);box-shadow:0 14px 25px #062b2021}
- nav a{padding:.83rem 0;font-size:1rem}
+ nav a{padding:.83rem 0;font-size:1rem;min-height:44px;display:flex;align-items:center}
+ .menu{min-width:44px;min-height:44px}
  .head{min-height:76px}
  .hero{padding-block:3rem 3.8rem}
  .cta{gap:.75rem}
@@ -199,10 +202,11 @@ input,textarea{display:block;width:100%;margin-top:.4rem;border:var(--rule);padd
 @media(max-width:570px){
  .head{gap:.45rem;min-height:68px}
  .head .brand{font-size:clamp(1rem,4.6vw,1.35rem);gap:.23rem}
+ .head .city{display:none}
  .actions{gap:clamp(.37rem,2.2vw,.86rem)}
  .lang{font-size:.81rem;gap:.28rem}
  .lang .ic,.actions .small .ic{display:none}
- .actions .small{padding:.45rem .6rem;font-size:.79rem;border-radius:9px;min-height:37px}
+ .actions .small{padding:.45rem .6rem;font-size:.79rem;border-radius:9px;min-height:44px}
  .menu{width:1.5rem}
  .menu .ic{width:1.5rem;height:1.5rem}
  .hero{padding-block:2.6rem 2rem;gap:2.1rem}
@@ -215,7 +219,7 @@ input,textarea{display:block;width:100%;margin-top:.4rem;border:var(--rule);padd
  h2{font-size:clamp(1.65rem,7.25vw,2.2rem)}
  .zone{font-size:.84rem}
  .filters{margin-block:1.35rem;gap:.48rem}
- .filters button{font-size:.85rem;min-height:39px;padding:.45rem .75rem}
+ .filters button{font-size:.85rem;min-height:44px;padding:.45rem .75rem}
  .slot summary{gap:.55rem .6rem;grid-template-columns:auto 1fr 1.5rem;padding-left:.9rem;padding-right:2.8rem}
  .slot .bookmark{right:.15rem}
  .slot .plus .ic,.slot .bookmark .ic{width:1.15rem}

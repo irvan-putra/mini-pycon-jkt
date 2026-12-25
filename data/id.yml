@@ -53,12 +53,12 @@ propose: Tulis draf
 speaker_heading: Panggilan pembicara
 speaker_text: "Ceritakan apa yang kamu coba, bagaimana hasilnya, dan apa yang bisa diterapkan oleh pengguna Python lainnya."
 speaker_guide: Isi usulan
-formats_heading: Pilih format sesi
+formats_heading: Format sesi
 languages: Bahasa Indonesia atau Inggris
 formats:
-  - [Lightning Talk, "7 menit", "Bagikan satu kiat Python yang bisa langsung dicoba peserta. Tunjukkan cara pintas atau sebaris kode yang hasilnya mengejutkan."]
-  - [Short Talk, "15 menit", "Jelaskan satu contoh sederhana dengan Python. Tunjukkan masalahnya, cara kamu mengatasinya, dan pelajaran yang kamu dapat."]
-  - [Regular Talk, "30 menit", "Bahas proyek Python secara mendalam. Ceritakan keputusan yang kamu ambil, pertimbangannya, dan dampaknya."]
+  - [Lightning Talk, "3 menit", "Bagikan satu kiat Python yang bisa langsung dicoba peserta. Tunjukkan cara pintas atau sebaris kode yang hasilnya mengejutkan."]
+  - [Short Talk, "10 menit", "Jelaskan satu contoh sederhana dengan Python. Tunjukkan masalahnya, cara kamu mengatasinya, dan pelajaran yang kamu dapat."]
+  - [Regular Talk, "25 menit", "Bahas proyek Python secara mendalam. Ceritakan keputusan yang kamu ambil, pertimbangannya, dan dampaknya."]
 proposal_heading: Siapkan usulanmu
 guidance:
   - "Beri judul yang spesifik dan pilih format sesi."
