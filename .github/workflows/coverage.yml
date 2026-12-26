@@ -47,7 +47,10 @@ jobs:
 
       - name: Tests under coverage
         run: |
-          python3 -m coverage run --branch \
+          # --source makes coverage.py report a file no test imports at 0 rather
+          # than leaving it out of the report: a file missing from the report is
+          # a file the gate cannot see.
+          python3 -m coverage run --branch --source=. \
             --include='scripts/*.py,pelicanconf.py' \
             -m pytest tests -q
           python3 -m coverage json -o coverage.json
