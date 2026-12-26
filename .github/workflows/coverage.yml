@@ -1,0 +1,72 @@
+name: Coverage
+
+# The site's checker gated at 100 on statements and branches, which is every
+# measure coverage.py reports for Python.
+#
+# The repository has two Python files - the Pelican config and scripts/check.py,
+# the content checker the existing workflow runs - and no tests at all until
+# tests/test_check.py. The checker runs in CI as a check; this measures it as
+# code, so a branch nobody exercises is visible instead of implied.
+#
+# Red from the first run on purpose: most of the checker is still unexercised.
+# cancel-in-progress is off: a cancelled gate run is a silent pass.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  coverage:
+    name: Checker at 100
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest coverage
+
+      - name: Test the coverage gate
+        run: python3 ci/test_check_coverage.py
+
+      - name: Tests under coverage
+        run: |
+          python3 -m coverage run --branch \
+            --include='scripts/*.py,pelicanconf.py' \
+            -m pytest tests -q
+          python3 -m coverage json -o coverage.json
+
+      # Runs even when the tests failed: a missing or partial report is itself a
+      # failed gate, and the message says which file and which measure is short.
+      - name: Gate coverage at 100
+        if: always()
+        run: |
+          set -o pipefail
+          python3 ci/check-coverage.py --report coverage.json 2>&1 | tee coverage-gate.txt
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          {
+            echo '### Coverage'
+            echo
+            echo '```'
+            cat coverage-gate.txt 2>/dev/null || echo 'the gate did not run'
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
